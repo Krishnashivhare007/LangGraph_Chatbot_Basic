@@ -32,6 +32,14 @@ def open_chat(thread_id):
 
     st.session_state['message_history'] = temp_msg
 
+def thread_title(thread_id):
+    state = chatbot.get_state(config={'configurable':{'thread_id':thread_id}})
+    msg = state.values.get('messages',[])
+
+    if msg:
+        return msg[0].text
+    else:
+        return 'New Chat'
 
 # st.session_state -> dict -> untill page manually refresh
 
@@ -56,7 +64,8 @@ if st.sidebar.button('New Chat'):
 st.sidebar.header('My Conversations')
 
 for thread_id in st.session_state['chat_threads'][::-1]:
-    if st.sidebar.button(thread_id):
+    title = thread_title(thread_id)
+    if st.sidebar.button(title,key=thread_id):
         open_chat(thread_id)
 
 ################ Main UI #################
